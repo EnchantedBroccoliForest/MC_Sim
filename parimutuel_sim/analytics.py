@@ -7,7 +7,7 @@ from typing import Iterable, List, Tuple
 import numpy as np
 import pandas as pd
 
-from .market import GRID_SIZE, mcap
+from .market import GRID_SIZE, marginal_price, mcap
 from .meta_trades import META_TRADES
 
 META_TRADES_FRAME_COLUMNS = [
@@ -127,7 +127,7 @@ def build_terminal_grids_df(trials: Iterable) -> pd.DataFrame:
     rows = []
     for t in trials:
         cap = mcap(t.final_supply)
-        price = np.power(t.final_supply, 3.0 / 4.0)
+        price = marginal_price(t.final_supply)
         payout = (4.0 / 7.0) * t.final_supply
         for i in range(GRID_SIZE):
             for j in range(GRID_SIZE):
